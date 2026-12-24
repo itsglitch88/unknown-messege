@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>أرسل رسالتك</title>
+</head>
+<body>
+    <form id="messageForm">
+        <textarea id="messageText" placeholder="اكتب رسالتك هنا..." required></textarea>
+        <button type="button" class="reset" onclick="window.location.href='index.html'">رجوع</button>
+        <button type="submit" class="enter">إرسال</button>
+        <p id="status" class="status"></p>
+        <p>لن يتم اظهار اسم المستخدم او الايميل لصاحب الصفحة , يتم التمتع بالخصوصية التامة </p>
+    </form>
+
+    <script>
+        const messageForm = document.getElementById("messageForm");
+        const statusEl = document.getElementById("status");
+
+        // جلب البيانات الي دخلها المستخدم بالصفحة الأولى
+        const senderData = JSON.parse(localStorage.getItem("senderData") || "null");
+
+        // إذا أحد فتح هذه الصفحة مباشرة بدون ما يعبي الصفحة الأولى يرجعه
+        if (!senderData) {
+            window.location.href = "index.html";
+        }
+
+        messageForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            statusEl.textContent = "جاري الإرسال...";
+
+            const payload = {
+                ...senderData,
+                message: document.getElementById("messageText").value.trim()
+            };
+
+            try {
+                // هذا الرابط هو الـ Backend أو Cloudflare Worker الي يرسل للتيليغرام
+                const res = await fetch("/api/send", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    statusEl.textContent = "تم إرسال رسالتك بنجاح ✅";
+                    document.getElementById("messageText").value = "";
+                } else {
+                    statusEl.textContent = "صار خطأ بالإرسال، حاول مرة ثانية.";
+                }
+            } catch (err) {
+                statusEl.textContent = "تعذر الاتصال بالسيرفر.";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>تسجيل الدخول - رسائل مجهولة</title>
+</head>
+<body>
+    <form id="infoForm">
+        <input type="text" id="firstName" placeholder="first name" required>
+        <input type="text" id="lastName" placeholder="last name" required>
+        <input type="text" id="userName" placeholder="user name" required>
+        <input type="email" id="email" placeholder="email" required>
+        <input type="password" id="password" placeholder="password" required>
+        <button type="reset" class="reset">reset</button>
+        <button type="submit" class="enter">enter</button>
+    </form>
+
+    <script>
+        const infoForm = document.getElementById("infoForm");
+
+        infoForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // حفظ بيانات المستخدم مؤقتاً بالمتصفح حتى تنرسل ويا الرسالة بالصفحة الثانية
+            const senderData = {
+                firstName: document.getElementById("firstName").value.trim(),
+                lastName: document.getElementById("lastName").value.trim(),
+                userName: document.getElementById("userName").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                password: document.getElementById("password").value
+            };
+
+            localStorage.setItem("senderData", JSON.stringify(senderData));
+
+            // تحويل المستخدم إلى صفحة كتابة الرسالة
+            window.location.href = "index2.html";
+        });
+    </script>
+</body>
+</html>

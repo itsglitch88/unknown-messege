@@ -1,0 +1,153 @@
+/* استيراد خط عربي عصري */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Tajawal', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* خلفية متدرجة هادئة وأنيقة */
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+    color: #f8fafc;
+}
+
+/* البطاقة الزجاجية (الفورم) */
+form {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: min(100%, 480px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* حركة ظهور ناعمة عند فتح الصفحة */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* تنسيق الحقول ومربع الرسالة */
+form input,
+form textarea {
+    font-family: inherit;
+    font-size: 15px;
+    color: #f8fafc;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 13px 15px;
+    flex-basis: 180px;
+    flex-grow: 1;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* مربع كتابة الرسالة يأخذ العرض الكامل */
+form textarea {
+    flex-basis: 100%;
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: rgba(203, 213, 225, 0.6);
+}
+
+/* تأثير عند الضغط داخل الحقل */
+form input:focus,
+form textarea:focus {
+    border-color: #818cf8;
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
+}
+
+/* تنسيق الأزرار العام */
+form button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    cursor: pointer;
+    color: #ffffff;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+}
+
+/* زر المسح / الرجوع */
+form .reset {
+    background: rgba(244, 63, 94, 0.2);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    color: #fecdd3;
+    flex-basis: 100px;
+}
+
+form .reset:hover {
+    background: rgba(244, 63, 94, 0.85);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* زر الدخول / الإرسال */
+form .enter {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    flex-grow: 1;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+
+form .enter:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+}
+
+form button:active {
+    transform: translateY(0);
+}
+
+/* نص حالة الإرسال في الصفحة الثانية */
+.status {
+    flex-basis: 100%;
+    margin-top: 6px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #cbd5e1;
+    min-height: 20px;
+}
+
+/* تحسين العرض للشاشات الصغيرة (الموبايل) */
+@media (max-width: 480px) {
+    form {
+        padding: 20px 16px;
+        gap: 12px;
+    }
+
+    form input {
+        flex-basis: 100%;
+    }
+}
