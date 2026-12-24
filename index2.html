@@ -31,24 +31,31 @@
             e.preventDefault();
             statusEl.textContent = "جاري الإرسال...";
 
+            const text = document.getElementById("messageText").value.trim();
+            if (!text) {
+                statusEl.textContent = "اكتب رسالتك أولاً.";
+                return;
+            }
+
             const payload = {
                 ...senderData,
-                message: document.getElementById("messageText").value.trim()
+                message: text
             };
 
             try {
                 // هذا الرابط هو الـ Backend أو Cloudflare Worker الي يرسل للتيليغرام
                 const res = await fetch("https://tg-anon-proxy.kolenakolena173.workers.dev", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ message: text })
-})
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
 
                 if (res.ok) {
                     statusEl.textContent = "تم إرسال رسالتك بنجاح ✅";
                     document.getElementById("messageText").value = "";
                 } else {
-                    statusEl.textContent = "صار خطأ بالإرسال، حاول مرة ثانية.";
+                    const errText = await res.text().catch(() => "");
+                    statusEl.textContent = `صار خطأ بالإرسال (${res.status})${errText ? `: ${errText}` : "، حاول مرة ثانية."}`;
                 }
             } catch (err) {
                 statusEl.textContent = "تعذر الاتصال بالسيرفر.";
