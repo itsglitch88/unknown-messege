@@ -1,69 +1,63 @@
-import express from "express";
-import path from "path";
-import { fileURLToPath } from "url";
+export default {
+  async fetch(request, env) {
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "https://unknown-messege.kolenakolena173.workers.dev",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    };
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const app = express();
-app.use(express.json());
-app.use(express.static(__dirname));
-const WORKER_URL = "https://tg-anon-proxy.kolenakolena173.workers.dev";
-
-fetch("https://tg-anon-proxy.kolenakolena173.workers.dev", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ message: text })
-})
-const ALLOWED_ORIGIN = "https://unknown-messege.kolenakolena173.workers.dev";
-
-function corsHeaders(origin) {
-  const allow = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
-  return {
-    "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type"
-  };
-}
-const CHAT_ID = process.env.CHAT_ID || "";
-
-app.post("/api/send", async (req, res) => {
-  const { firstName, lastName, userName, email, message } = req.body || {};
-
-  if (!message || !message.trim()) {
-    return res.status(400).json({ error: "الرسالة فارغة" });
-  }
-
-  const text = [
-    "📩 رسالة جديدة من الموقع",
-    `👤 الاسم: ${firstName || ""} ${lastName || ""}`.trim(),
-    `🔹 اليوزر: ${userName || "غير متوفر"}`,
-    `📧 الإيميل: ${email || "غير متوفر"}`,
-    `💬 الرسالة:\n${message.trim()}`,
-  ].join("\n");
-
-  try {
-    const tgRes = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: CHAT_ID, text }),
-    });
-
-    const data = await tgRes.json();
-
-    if (!tgRes.ok || data.ok === false) {
-      console.error("Telegram error:", data);
-      return res.status(502).json({ error: data.description || "فشل الإرسال لتيليغرام" });
+    // الرد على طلب الفحص المسبق (preflight)
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
-    return res.json({ ok: true });
-  } catch (err) {
-    console.error("Fetch error:", err);
-    return res.status(500).json({ error: "خطأ في الاتصال بتيليغرام" });
-  }
-});
+    if (request.method !== "POST") {
+      return new Response("Method Not Allowed", { status: 405, headers: corsHeaders });
+    }
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`السيرفر يعمل على: http://localhost:${PORT}`);
-});
+    try {
+      const data = await request.json();
+      const text = (data.message || "").toString().trim();
+
+      if (!text) {
+        return new Response(JSON.stringify({ error: "Empty message" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      const tgMessage =
+        `📩 رسالة جديدة\n` +
+        `الرسالة: ${text}` +
+        (data.username ? `\nالمستخدم: ${data.username}` : "") +
+        (data.email ? `\nالإيميل: ${data.email}` : "");
+
+      const tgRes = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: env.CHAT_ID,
+          text: tgMessage,
+        }),
+      });
+
+      if (!tgRes.ok) {
+        const errBody = await tgRes.text();
+        return new Response(JSON.stringify({ error: "Telegram error", details: errBody }), {
+          status: 502,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    } catch (err) {
+      return new Response(JSON.stringify({ error: "Bad request" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+  },
+};
