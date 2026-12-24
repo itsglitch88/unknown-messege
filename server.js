@@ -10,12 +10,11 @@ app.use(express.json());
 app.use(express.static(__dirname));
 const WORKER_URL = "https://tg-anon-proxy.kolenakolena173.workers.dev";
 
-fetch("https://tg-anon-proxy.kolenakolena173.workers.dev](https://tg-anon-proxy.kolenakolena173.workers.dev", {
+fetch("https://tg-anon-proxy.kolenakolena173.workers.dev", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ message: text })
 })
-
 const ALLOWED_ORIGIN = "https://unknown-messege.kolenakolena173.workers.dev";
 
 function corsHeaders(origin) {
