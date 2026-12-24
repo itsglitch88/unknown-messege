@@ -38,11 +38,11 @@
 
             try {
                 // هذا الرابط هو الـ Backend أو Cloudflare Worker الي يرسل للتيليغرام
-                const res = await fetch("/api/send", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
-                });
+                const res = await fetch("https://tg-anon-proxy.kolenakolena173.workers.dev", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ message: text })
+})
 
                 if (res.ok) {
                     statusEl.textContent = "تم إرسال رسالتك بنجاح ✅";
