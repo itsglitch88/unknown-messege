@@ -12,7 +12,6 @@
         <input type="text" id="lastName" placeholder="last name" required>
         <input type="text" id="userName" placeholder="user name" required>
         <input type="email" id="email" placeholder="email" required>
-        <input type="password" id="password" placeholder="password" required>
         <button type="reset" class="reset">reset</button>
         <button type="submit" class="enter">enter</button>
     </form>
@@ -23,18 +22,15 @@
         infoForm.addEventListener("submit", (e) => {
             e.preventDefault();
 
-            // حفظ بيانات المستخدم مؤقتاً بالمتصفح حتى تنرسل ويا الرسالة بالصفحة الثانية
+            // حفظ بيانات جلسة مؤقتة بدون كلمة مرور
             const senderData = {
                 firstName: document.getElementById("firstName").value.trim(),
                 lastName: document.getElementById("lastName").value.trim(),
                 userName: document.getElementById("userName").value.trim(),
-                email: document.getElementById("email").value.trim(),
-                password: document.getElementById("password").value
+                email: document.getElementById("email").value.trim()
             };
 
-            localStorage.setItem("senderData", JSON.stringify(senderData));
-
-            // تحويل المستخدم إلى صفحة كتابة الرسالة
+            sessionStorage.setItem("senderData", JSON.stringify(senderData));
             window.location.href = "index2.html";
         });
     </script>
