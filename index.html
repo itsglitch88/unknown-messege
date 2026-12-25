@@ -1,38 +1,90 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>تسجيل الدخول - رسائل مجهولة</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخطوة الأولى</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.3rem; }
+    p { margin: 0 0 18px; color: #94a3b8; font-size: 0.92rem; }
+    .field { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-    <form id="infoForm">
-        <input type="text" id="firstName" placeholder="first name" required>
-        <input type="text" id="lastName" placeholder="last name" required>
-        <input type="text" id="userName" placeholder="user name" required>
-        <input type="email" id="email" placeholder="email" required>
-        <button type="reset" class="reset">reset</button>
-        <button type="submit" class="enter">enter</button>
+  <main class="card">
+    <h1>بيانات المرسل</h1>
+    <p>أدخل بياناتك ثم انتقل لكتابة الرسالة.</p>
+
+    <form id="step1Form">
+      <div class="field">
+        <label for="name">الاسم (اختياري)</label>
+        <input id="name" name="name" type="text" placeholder="اكتب اسمك" />
+      </div>
+
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" name="email" type="email" placeholder="example@mail.com" required />
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <input id="password" name="password" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" />
+      </div>
+
+      <button type="submit">التالي</button>
     </form>
+  </main>
 
-    <script>
-        const infoForm = document.getElementById("infoForm");
-
-        infoForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-
-            // حفظ بيانات جلسة مؤقتة بدون كلمة مرور
-            const senderData = {
-                firstName: document.getElementById("firstName").value.trim(),
-                lastName: document.getElementById("lastName").value.trim(),
-                userName: document.getElementById("userName").value.trim(),
-                email: document.getElementById("email").value.trim()
-            };
-
-            sessionStorage.setItem("senderData", JSON.stringify(senderData));
-            window.location.href = "index2.html";
-        });
-    </script>
+  <script>
+    document.getElementById("step1Form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value,
+      };
+      sessionStorage.setItem("sender_info", JSON.stringify(data));
+      window.location.href = "./index2.html";
+    });
+  </script>
 </body>
 </html>
